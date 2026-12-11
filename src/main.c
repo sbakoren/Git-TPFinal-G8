@@ -23,6 +23,7 @@ int main(void)
     int option = -1;
 
     printGrid(grid, generation);
+    printf("Population : %d cellules\n", countAliveCells(grid));
 
     while (option != 0) {
         printMenu();
@@ -32,15 +33,19 @@ int main(void)
             case 0:
                 printf("Au revoir !\n");
                 break;
+
             case 1:
                 if (nextGeneration(grid) != 0) {
                     fprintf(stderr, "Erreur : mémoire insuffisante.\n");
                     option = 0;
                     break;
                 }
+
                 generation++;
                 printGrid(grid, generation);
+                printf("Population : %d cellules\n", countAliveCells(grid));
                 break;
+
             default:
                 printf("Option inconnue.\n");
                 break;
