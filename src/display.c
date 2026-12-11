@@ -45,3 +45,18 @@ int askInt(const char *question)
         printf("Saisie invalide, veuillez entrer un nombre.\n");
     }
 }
+
+int askString(const char *question, char *buffer, size_t size)
+{
+    while (1) {
+        printf("%s", question);
+        if (fgets(buffer, (int) size, stdin) == NULL) {
+            return -1;
+        }
+        buffer[strcspn(buffer, "\r\n")] = '\0';
+        if (buffer[0] != '\0') {
+            return 0;
+        }
+        printf("Saisie vide, veuillez recommencer.\n");
+    }
+}

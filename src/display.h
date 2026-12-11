@@ -2,6 +2,7 @@
 #define DISPLAY_H
 
 #include "grid.h"
+#include <stddef.h>
 
 #define SYMBOL_ALIVE 'X'
 #define SYMBOL_DEAD  '.'
@@ -14,5 +15,8 @@ void printMenu(void);
 
 /* Pose une question et lit un entier au clavier (redemande tant que la saisie est invalide). */
 int askInt(const char *question);
+
+/* Pose une question et lit une chaîne non vide. Retourne 0 si OK, -1 en fin d'entrée. */
+int askString(const char *question, char *buffer, size_t size);
 
 #endif
