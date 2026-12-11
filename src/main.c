@@ -8,6 +8,8 @@
 #include "grid.h"
 #include "rules.h"
 #include "display.h"
+#include "file.h"
+
 
 int main(void)
 {
@@ -41,6 +43,21 @@ int main(void)
                 generation++;
                 printGrid(grid, generation);
                 break;
+            case 3: {
+                char name[64];
+                char path[128];
+                if (askString("Nom de la sauvegarde : ", name, sizeof(name)) != 0) {
+                    break;
+                }
+                snprintf(path, sizeof(path), "%s%s.txt", SAVES_DIR, name);
+                if (saveGrid(grid, path) == FILE_OK) {
+                    printf("Grille sauvegardée dans %s\n", path);
+                } else {
+                    printf("Erreur : impossible de sauvegarder dans %s\n", path);
+                }
+                break;
+            }
+    
             default:
                 printf("Option inconnue.\n");
                 break;
