@@ -21,5 +21,5 @@ Cell **copyGrid(Cell **source);
 
 /* Libère toute la mémoire d'une grille (accepte NULL). */
 void freeGrid(Cell **grid);
-
+int countAliveCells(Cell **grid);
 #endif
