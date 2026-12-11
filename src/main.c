@@ -8,6 +8,7 @@
 #include "grid.h"
 #include "rules.h"
 #include "display.h"
+#include "settings.h"
 
 int main(void)
 {
@@ -39,6 +40,18 @@ int main(void)
                     break;
                 }
                 generation++;
+                printGrid(grid, generation);
+                break;
+            case 5:
+                printf("Symbole vivant : ");
+                scanf(" %c", &settings.symbolAlive);
+                printf("Symbole mort : ");
+                scanf(" %c", &settings.symbolDead);
+                while (getchar() != 10 && !feof(stdin)) {}
+                settings.density = askInt("Densite (0-100) : ");
+                if (settings.density < 0 || settings.density > 100)
+                    settings.density = 30;
+                settings.toroidal = askInt("Bords toriques (0=non, 1=oui) : ") == 1;
                 printGrid(grid, generation);
                 break;
             default:
