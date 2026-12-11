@@ -1,3 +1,4 @@
+#include "../src/settings.h"
 /*
  * Tests des règles du jeu — lancés avec `make test` (et par la CI GitHub).
  */
@@ -68,11 +69,24 @@ static void testBlinker(void)
     freeGrid(grid);
 }
 
+static void testToroidal(void)
+{
+    Cell **grid = createEmptyGrid();
+    if (grid == NULL) exit(EXIT_FAILURE);
+    grid[GRID_SIZE - 1][0].status = ALIVE;
+    settings.toroidal = 1;
+    CHECK(countNeighboursAlive(grid, 0, 0) == 1, "Bords toriques actifs");
+    settings.toroidal = 0;
+    CHECK(countNeighboursAlive(grid, 0, 0) == 0, "Bords toriques inactifs");
+    freeGrid(grid);
+}
+
 int main(void)
 {
     testNextState();
     testCountNeighbours();
     testBlinker();
+    testToroidal();
 
     if (failures > 0) {
         printf("\n%d test(s) en échec\n", failures);

@@ -1,6 +1,7 @@
 
 #include <stddef.h>
 #include "rules.h"
+#include "settings.h"
 
 int countNeighboursAlive(Cell **grid, int row, int col)
 {
@@ -11,6 +12,14 @@ int countNeighboursAlive(Cell **grid, int row, int col)
 
             // Ne pas compter la cellule centrale
             if (i == row && j == col) {
+                continue;
+            }
+
+            if (settings.toroidal) {
+                int r = (i + GRID_SIZE) % GRID_SIZE;
+                int c = (j + GRID_SIZE) % GRID_SIZE;
+                if (grid[r][c].status == ALIVE)
+                    count++;
                 continue;
             }
 
