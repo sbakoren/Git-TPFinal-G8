@@ -69,3 +69,29 @@ void freeGrid(Cell **grid)
     }
     free(grid);
 }
+int countAliveCells(Cell **grid)
+{
+    int total = 0;
+
+    for (int i = 0; i < GRID_SIZE; i++) {
+        for (int j = 0; j < GRID_SIZE; j++) {
+            if (grid[i][j].status == ALIVE) {
+                total++;
+            }
+        }
+    }
+
+    return total;
+}
+
+int gridsAreEqual(Cell **a, Cell **b)
+{
+    for (int i = 0; i < GRID_SIZE; i++) {
+        for (int j = 0; j < GRID_SIZE; j++) {
+            if (a[i][j].status != b[i][j].status) {
+                return 0;
+            }
+        }
+    }
+    return 1;
+}

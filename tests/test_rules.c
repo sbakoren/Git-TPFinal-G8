@@ -1,5 +1,7 @@
+
 /*
- * Tests des règles du jeu — lancés avec `make test` (et par la CI GitHub).
+ * Tests des règles du jeu — lancés avec `make test`
+ * et par la CI GitHub.
  */
 
 #include <stdio.h>
@@ -19,7 +21,7 @@ static int failures = 0;
         }                                                 \
     } while (0)
 
-/* Clignotant horizontal centré en (5, 5) :  . . .  /  X X X  /  . . . */
+/* Clignotant horizontal centré en (5, 5) */
 static Cell **createBlinker(void)
 {
     Cell **grid = createEmptyGrid();
@@ -56,16 +58,55 @@ static void testBlinker(void)
     printf("nextGeneration\n");
     Cell **grid = createBlinker();
     nextGeneration(grid);
+
     int vertical = grid[4][5].status == ALIVE && grid[5][5].status == ALIVE
                    && grid[6][5].status == ALIVE && grid[5][4].status == DEAD
                    && grid[5][6].status == DEAD;
+
     CHECK(vertical, "le clignotant horizontal devient vertical");
+
     nextGeneration(grid);
+
     int horizontal = grid[5][4].status == ALIVE && grid[5][5].status == ALIVE
                      && grid[5][6].status == ALIVE && grid[4][5].status == DEAD
                      && grid[6][5].status == DEAD;
+
     CHECK(horizontal, "puis redevient horizontal");
+
     freeGrid(grid);
+}
+
+/* Tests de la partie Élève 2 */
+static void testSimulation(void)
+{
+    printf("Simulation et statistiques\n");
+
+    Cell **a = createEmptyGrid();
+    Cell **b = createEmptyGrid();
+
+    if (a == NULL || b == NULL) {
+        CHECK(0, "allocation des grilles");
+        freeGrid(a);
+        freeGrid(b);
+        return;
+    }
+
+    CHECK(countAliveCells(a) == 0, "grille vide : 0 cellule vivante");
+    CHECK(gridsAreEqual(a, b) == 1, "deux grilles vides sont identiques");
+
+    a[0][0].status = ALIVE;
+    a[1][1].status = ALIVE;
+
+    CHECK(countAliveCells(a) == 2, "deux cellules vivantes");
+    CHECK(gridsAreEqual(a, b) == 0, "deux grilles differentes");
+
+    b[0][0].status = ALIVE;
+    b[1][1].status = ALIVE;
+
+    CHECK(gridsAreEqual(a, b) == 1, "deux grilles identiques");
+
+    freeGrid(a);
+    freeGrid(b);
 }
 
 int main(void)
@@ -73,11 +114,13 @@ int main(void)
     testNextState();
     testCountNeighbours();
     testBlinker();
+    testSimulation();
 
     if (failures > 0) {
         printf("\n%d test(s) en échec\n", failures);
         return EXIT_FAILURE;
     }
+
     printf("\nTous les tests passent\n");
     return EXIT_SUCCESS;
 }
