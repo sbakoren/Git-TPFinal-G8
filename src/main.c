@@ -52,6 +52,10 @@ int main(void)
                 if (settings.density < 0 || settings.density > 100)
                     settings.density = 30;
                 settings.toroidal = askInt("Bords toriques (0=non, 1=oui) : ") == 1;
+                for (int i = 0; i < GRID_SIZE; i++)
+                    for (int j = 0; j < GRID_SIZE; j++)
+                        grid[i][j].status = (rand() % 100 < settings.density) ? ALIVE : DEAD;
+                generation = 0;
                 printGrid(grid, generation);
                 break;
             default:
